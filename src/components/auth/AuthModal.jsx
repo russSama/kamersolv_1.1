@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n';
 
 export default function AuthModal({ open, onClose, onLogin, onSignup }) {
@@ -6,6 +6,39 @@ export default function AuthModal({ open, onClose, onLogin, onSignup }) {
   const [mode, setMode] = useState('login');
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const previousFocus = document.activeElement;
+    dialogRef.current?.querySelector('input')?.focus();
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = [...dialogRef.current.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
+      )];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -26,7 +59,7 @@ export default function AuthModal({ open, onClose, onLogin, onSignup }) {
 
   return (
     <div className="modal-backdrop" onMouseDown={event => event.target === event.currentTarget && onClose()}>
-      <div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div ref={dialogRef} className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
         <button className="modal-close" type="button" onClick={onClose} aria-label={t('Fermer')}>×</button>
         <div className="auth-head">
           <span className="eyebrow">Kamersolve</span>
@@ -51,7 +84,7 @@ export default function AuthModal({ open, onClose, onLogin, onSignup }) {
               autoComplete="email"
               value={form.email}
               onChange={event => setForm({ ...form, email: event.target.value })}
-              placeholder="vous@email.com"
+              placeholder={t('vous@email.com')}
               required
             />
           </label>

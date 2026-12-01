@@ -30,7 +30,7 @@ export default function Chatbot() {
         onClick={() => setOpen(value => !value)}
         aria-label={t(open ? 'Fermer l’assistant' : 'Ouvrir l’assistant')}
         aria-expanded={open}
-        aria-controls="kamersolve-chat"
+        aria-controls={open ? 'kamersolve-chat' : undefined}
       >
         {open ? <X aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}
       </button>

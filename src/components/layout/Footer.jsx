@@ -31,7 +31,7 @@ export default function Footer() {
           <h2>{t('Contact')}</h2>
           <p><Mail size={17} aria-hidden="true" /> contact@kamersolve.cm</p>
           <p><Phone size={17} aria-hidden="true" /> +237 600 000 000</p>
-          <p><MapPin size={17} aria-hidden="true" /> Douala, Cameroun</p>
+          <p><MapPin size={17} aria-hidden="true" /> {t('Douala, Cameroun')}</p>
         </div>
       </div>
       <div className="footer-bottom">2025 Kamersolve — {t('Tous droits réservés | Initiative citoyenne ouverte à tous')}</div>

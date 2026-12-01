@@ -159,6 +159,8 @@ const translations = {
     'Fermer l’assistant': 'Close assistant',
     'Français': 'French',
     'English': 'English',
+    'vous@email.com': 'you@email.com',
+    'Douala, Cameroun': 'Douala, Cameroon',
     'Membre utile · {count} solutions': 'Helpful member · {count} solutions',
     'Route': 'Roads',
     'Eau': 'Water',
@@ -212,6 +214,10 @@ export function LanguageProvider({ children }) {
     document.title = language === 'en'
       ? 'Kamersolve — Local solutions'
       : 'Kamersolve — Vos solutions locales';
+    const description = document.querySelector('meta[name="description"]');
+    description?.setAttribute('content', language === 'en'
+      ? 'Kamersolve — local solutions and a Cameroonian community built on mutual help.'
+      : 'Kamersolve — vos solutions locales, une communauté camerounaise d’entraide.');
     localStorage.setItem('kamersolve-language', language);
   }, [language]);
 

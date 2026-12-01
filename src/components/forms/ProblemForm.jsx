@@ -79,7 +79,7 @@ export default function ProblemForm({ user, onSubmit, onCancel }) {
           </select>
         </label>
         <label>{t('Quartier')} <span className="optional-label">{t('(facultatif)')}</span>
-          <input name="neighborhood" value={form.neighborhood} onChange={update} placeholder="Ex. Akwa, Bastos…" maxLength={80} />
+          <input name="neighborhood" value={form.neighborhood} onChange={update} placeholder={t('Ex. Akwa, Bastos…')} maxLength={80} />
         </label>
       </div>
       <label>{t('Description')} <span className="optional-label">{t('(facultatif)')}</span>
