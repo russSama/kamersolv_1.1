@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import { useLanguage } from '../../i18n';
+
+export default function AuthModal({ open, onClose, onLogin, onSignup }) {
+  const { t } = useLanguage();
+  const [mode, setMode] = useState('login');
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [error, setError] = useState('');
+
+  if (!open) return null;
+
+  const submit = event => {
+    event.preventDefault();
+    setError('');
+    if (!form.email || !form.password || (mode === 'signup' && !form.name)) {
+      setError('Veuillez remplir tous les champs.');
+      return;
+    }
+
+    const result = mode === 'login'
+      ? onLogin(form.email, form.password)
+      : onSignup(form.name, form.email, form.password);
+    if (!result.ok) setError(result.message);
+    else onClose();
+  };
+
+  return (
+    <div className="modal-backdrop" onMouseDown={event => event.target === event.currentTarget && onClose()}>
+      <div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button className="modal-close" type="button" onClick={onClose} aria-label={t('Fermer')}>×</button>
+        <div className="auth-head">
+          <span className="eyebrow">Kamersolve</span>
+          <h2 id="auth-title">{t(mode === 'login' ? 'Bienvenue 👋' : 'Rejoignez la communauté')}</h2>
+          <p>{t(mode === 'login' ? 'Connectez-vous pour participer.' : 'Créez votre compte gratuit.')}</p>
+        </div>
+        <form onSubmit={submit}>
+          {mode === 'signup' && (
+            <label>{t('Nom complet')}
+              <input
+                autoComplete="name"
+                value={form.name}
+                onChange={event => setForm({ ...form, name: event.target.value })}
+                placeholder={t('Votre nom')}
+                required
+              />
+            </label>
+          )}
+          <label>{t('Email')}
+            <input
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={event => setForm({ ...form, email: event.target.value })}
+              placeholder="vous@email.com"
+              required
+            />
+          </label>
+          <label>{t('Mot de passe')}
+            <input
+              type="password"
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              value={form.password}
+              onChange={event => setForm({ ...form, password: event.target.value })}
+              placeholder="••••••••"
+              required
+            />
+          </label>
+          {error && <div className="error-box" role="alert">{t(error)}</div>}
+          <button className="primary-btn full" type="submit">
+            {t(mode === 'login' ? 'Se connecter' : 'Créer mon compte')}
+          </button>
+        </form>
+        <button className="switch-auth" type="button" onClick={() => {
+          setError('');
+          setMode(mode === 'login' ? 'signup' : 'login');
+        }}>
+          {t(mode === 'login' ? "Pas encore de compte ? S'inscrire" : 'Déjà un compte ? Se connecter')}
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamersolve - Vos solutions locales</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./asstes/css/index.css" />
+  </head>
+  <body>
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="loginForm">
+          <h2>Connexion</h2>
+          <input type="email" id="loginEmail" placeholder="Email" required>
+          <input type="password" id="loginPassword" placeholder="Mot de passe" required>
+          <button id="btnLogin" class="btn-submit">Se connecter</button>
+          <p>Pas encore de compte ? <a href="#" id="showSignup">S'inscrire</a></p>
+        </div>
+        <div id="signupForm" class="hidden">
+          <h2>Inscription</h2>
+          <input type="text" id="signupName" placeholder="Nom complet" required>
+          <input type="email" id="signupEmail" placeholder="Email" required>
+          <input type="password" id="signupPassword" placeholder="Mot de passe" required>
+          <button id="btnSignup" class="btn-submit">Créer un compte</button>
+          <p>Déjà un compte ? <a href="#" id="showLogin">Se connecter</a></p>
+        </div>
+      </div>
+    </div>
+
+    <header class="menu_active">
+      <section class="nav-sec">
+        <div class="logo">
+            <img src="./asstes/images/logo2.png" alt="Kamersolve Logo" />
+        </div>
+        <div class="nav">
+          <a href="#" class="active_link" id="navHome">Accueil</a>
+          <a href="#" id="navProblems">Problèmes</a>
+          <a href="#" id="navPropose">+ Proposer</a>
+          <a href="#" id="navAccount">Mon Compte</a>
+        </div>
+        <div class="menu">
+          <i class="fa-solid fa-bars menu_open"></i>
+          <i class="fa-solid fa-x menu_close"></i>
+        </div>
+      </section>
+    </header>
+
+    <main class="container" id="main-container">
+      <section id="homeSection">
+        <div class="hom-sec">
+          <div class="hero">
+            <h1>Kamersolve ! vos solutions locales</h1>
+            <p>
+              Partage ton problème et découvre les solutions testées par la
+              communauté. Nous réunissons entraide, confiance et débrouille
+              positive <br />
+              BIENVENUE !
+            </p>
+            <div class="badge-cm">
+              <i class="fa-solid fa-location-dot"></i> Cameroun
+            </div>
+          </div>
+          <div class="section-title">
+            <h2>Problèmes récents</h2>
+            <button class="btn-add" id="heroAddBtn">
+              Proposer mon problème ici
+            </button>
+          </div>
+          <div class="grid-problems" id="problist">
+              <!-- Dynamiquement rempli par JS -->
+          </div>
+        </div>
+      </section>
+
+      <section id="problemsSection" class="hidden">
+        <div class="problems-page">
+          <div class="section-titl">
+            <h2>Tous les problèmes collaboratifs</h2>
+            <button class="btn-add" id="allPro">+ Ajouter</button>
+          </div>
+          <div class="search-bar">
+              <input type="text" id="searchInput" placeholder="Rechercher un problème...">
+          </div>
+          <div class="grid-pb" id="allpb">
+              <!-- Dynamiquement rempli par JS -->
+          </div>
+        </div>
+      </section>
+
+      <section id="formSection" class="hidden">
+        <div class="form-panel" id="form">
+          <h3>Proposer un blocage/aporie de votre quotidien</h3>
+          <div class="form-row">
+            <div>
+              <label>Titre</label>
+              <input
+                type="text"
+                id="probTitle"
+                placeholder="Ex: Retard dans l'obtention du certificat de nationalité ?"
+              />
+            </div>
+            <div>
+              <label>Catégorie</label>
+              <select name="" id="probCategory">
+                <option value="Administration">Administration</option>
+                <option value="Outils">Outils</option>
+                <option value="Santé">Santé</option>
+                <option value="Transport">Transport</option>
+                <option value="Maison">Maison</option>
+                <option value="Education">Education</option>
+                <option value="Petits boulots">Petits boulots</option>
+                <option value="Petite technique">Petite technique</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <label>Description du problème (contexte, pourquoi...)</label>
+          <textarea
+            id="probdesc"
+            rows="4"
+            placeholder="Décris la difficulté concrète que tu rencontres ou la difficulté que tu souhaites résoudre"
+          ></textarea>
+          <label>Solution proposée (ou astuce locale)</label>
+          <textarea
+            id="probSolution"
+            rows="4"
+            placeholder="Ex: Contacter le centre communal, déposer une réclamation en ligne, association partenaire..."
+          ></textarea>
+          <div class="btn">
+            <button class="btn-submit" id="submitPr">Publier</button>
+            <button class="btn-submit btn-cancel" id="cancelF">Annuler</button>
+          </div>
+        </div>
+      </section>
+      
+      <section id="problemDetailSection" class="hidden">
+          <div class="detail-panel">
+              <button class="btn-back" id="backToList"><i class="fas fa-arrow-left"></i> Retour</button>
+              <div id="problemDetailContent">
+                  <!-- Dynamiquement rempli par JS -->
+              </div>
+              <div class="share-buttons">
+                  <h4>Partager sur :</h4>
+                  <button class="share-btn fb" id="shareFB"><i class="bx bxl-facebook"></i> Facebook</button>
+                  <button class="share-btn tw" id="shareTW"><i class="bx bxl-twitter"></i> Twitter</button>
+                  <button class="share-btn wa" id="shareWA"><i class="bx bxl-whatsapp"></i> WhatsApp</button>
+              </div>
+              <div class="solutions-section">
+                  <h3>Solutions proposées</h3>
+                  <div id="solutionsList"></div>
+                  <div class="add-solution">
+                      <h4>Ajouter une solution</h4>
+                      <textarea id="newSolutionText" rows="3" placeholder="Votre astuce ou solution..."></textarea>
+                      <button class="btn-submit" id="submitSolution">Envoyer</button>
+                  </div>
+              </div>
+          </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h3>Kamersolve</h3>
+          <div class="social-icons">
+            <a href="#"><i class="bx bxl-google"></i></a>
+            <a href="#"><i class="bx bxl-facebook"></i></a>
+            <a href="#"><i class="bx bxl-whatsapp"></i></a>
+            <a href="#"><i class="bx bxl-snapchat"></i></a>
+            <a href="#"><i class="bx bxl-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explorer</h4>
+          <ul>
+            <li><a href="#" class="footer-nav" data-target="homeSection">Accueil</a></li>
+            <li><a href="#" class="footer-nav" data-target="problemsSection">Problèmes</a></li>
+            <li><a href="#" class="footer-nav" data-target="formSection">+ Proposer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-info">
+            <li><i class="fas fa-envelope"></i> contact@kamersolve.cm</li>
+            <li><i class="fas fa-phone-alt"></i> +237 600 000 000</li>
+            <li><i class="fas fa-map-marker-alt"></i> Douala, Cameroun</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          2025 Kamersolve - Tous droits réservés | Initiative citoyenne ouverte
+          à tous
+        </p>
+      </div>
+    </footer>
+
+
+    <!-- Chatbot Widget -->
+    <div id="chatbotWidget" class="chatbot-widget">
+      <div class="chatbot-header">
+        <h3>Kamersolve Assistant</h3>
+        <button id="closeChatbot" class="close-chatbot">&times;</button>
+      </div>
+      <div id="chatbotMessages" class="chatbot-messages"></div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbotInput" placeholder="Posez votre question..." />
+        <button id="sendChatbot" class="send-chatbot"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <button id="chatbotToggle" class="chatbot-toggle" title="Ouvrir l'assistant">
+      <i class="fas fa-comments"></i>
+    </button>
+    <script src="./asstes/js/index.js"></script>
+    <script src="./asstes/js/chatbot.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+export const cities = ['Douala', 'Yaoundé', 'Bafoussam', 'Garoua', 'Bamenda', 'Maroua', 'Kribi', 'Autre'];
+export const categories = ['Route', 'Eau', 'Électricité', 'Santé', 'Sécurité', 'Administration', 'Outils', 'Transport', 'Maison', 'Education', 'Petits boulots', 'Petite technique', 'Autre'];
+
+export const defaultProblems = [
+  { id: 1, title: "Retard dans l'obtention du certificat de nationalité", category: 'Administration', description: "J'attends depuis 6 mois mon certificat de nationalité. Les délais sont très longs et je ne sais pas comment accélérer le processus.", solution: "Contacter le centre communal de Douala, déposer une réclamation en ligne sur le portail du ministère, ou faire appel à une association partenaire.", author: 'Admin', city: 'Douala', neighborhood: 'Akwa', date: new Date().toLocaleDateString('fr-FR'), solutionCount: 3, demo: true },
+  { id: 2, title: 'Problème de connexion internet instable', category: 'Petite technique', description: "Ma connexion internet coupe régulièrement, ce qui m'empêche de travailler correctement.", solution: "Vérifier le routeur, redémarrer la box, contacter le fournisseur d'accès, ou changer de forfait.", author: 'Admin', city: 'Yaoundé', neighborhood: 'Bastos', date: new Date().toLocaleDateString('fr-FR'), solutionCount: 5, demo: true },
+  { id: 3, title: 'Coût élevé des transports en commun', category: 'Transport', description: "Les tarifs des transports augmentent constamment et c'est devenu difficile pour les travailleurs.", solution: 'Utiliser les transports en commun en groupe, chercher des covoiturages, ou utiliser les motos-taxis.', author: 'Admin', city: 'Bafoussam', neighborhood: 'Centre-ville', date: new Date().toLocaleDateString('fr-FR'), solutionCount: 4, demo: true },
+  { id: 4, title: "Accès difficile à l'eau potable dans certains quartiers", category: 'Eau', description: "Dans le quartier de Bonabéri, l'eau n'est disponible que quelques heures par jour.", solution: "Les riverains ont constitué un comité, documenté les horaires de coupure et déposé une demande collective auprès du service local.", author: 'Admin', city: 'Douala', neighborhood: 'Bonabéri', date: new Date().toLocaleDateString('fr-FR'), solutionCount: 6, resolved: true, demo: true, story: { result: "La distribution a repris à des horaires réguliers dans plusieurs rues du quartier.", verified: false } },
+  { id: 5, title: 'Trouver un emploi stable', category: 'Petits boulots', description: "Difficile de trouver un emploi stable avec une bonne rémunération.", solution: "Consulter les sites d'emploi locaux, réseauter, suivre des formations, ou créer son propre business.", author: 'Admin', city: 'Yaoundé', neighborhood: 'Mokolo', date: new Date().toLocaleDateString('fr-FR'), solutionCount: 8, demo: true }
+];
+
+export const defaultSolutions = Object.fromEntries(defaultProblems.map(p => [p.id, [
+  { author: 'Jean', text: "J'ai suivi cette solution et ça a marché pour moi !", date: '2025-01-10', demo: true },
+  { author: 'Marie', text: 'Essayez aussi de contacter directement le ministère.', date: '2025-01-12', demo: true }
+]]));
