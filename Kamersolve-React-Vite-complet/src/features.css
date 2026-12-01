@@ -371,7 +371,9 @@
 }
 
 .optional-solution summary {
-  min-height: 36px;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--color-green-dark);
   font-weight: 700;
   cursor: pointer;

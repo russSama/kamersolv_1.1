@@ -148,15 +148,12 @@ const translations = {
     'Votre solution a été enregistrée sur cet appareil. Merci pour votre aide !': 'Your solution was saved on this device. Thank you for helping!',
     'Le problème est marqué comme résolu. Merci de partager le résultat !': 'The problem is marked as resolved. Please share the outcome!',
     'problème': 'problem',
-    'Email': 'Email',
     'Photo du problème : {title}': 'Photo of the problem: {title}',
     'Aucun résultat': 'No results',
     'Kamersolve en chiffres': 'Kamersolve in numbers',
     'Description': 'Description',
     'Photo': 'Photo',
-    'Compte': 'Account',
     'Fermer': 'Close',
-    'Envoi en cours…': 'Sending…',
     'Envoyer le message': 'Send message',
     'Ouvrir l’assistant': 'Open assistant',
     'Fermer l’assistant': 'Close assistant',
@@ -212,6 +209,9 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title = language === 'en'
+      ? 'Kamersolve — Local solutions'
+      : 'Kamersolve — Vos solutions locales';
     localStorage.setItem('kamersolve-language', language);
   }, [language]);
 

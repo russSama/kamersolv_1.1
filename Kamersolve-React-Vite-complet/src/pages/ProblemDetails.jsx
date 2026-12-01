@@ -50,7 +50,7 @@ export default function ProblemDetails({ problems, solutions, activity, user, on
       </button>
       <article className="detail-card">
         <header className="detail-heading">
-          <span className="category-pill">{problem.category}</span>
+          <span className="category-pill">{t(problem.category)}</span>
           {problem.resolved && <span className="resolved-badge">{t('Résolu ✅')}</span>}
           <h1>{problem.title}</h1>
           <div className="detail-meta">{t('Proposé par')} <strong>{problem.author}</strong><span aria-hidden="true">·</span>{problem.date}{(problem.city || problem.neighborhood) && <span className="detail-place"><MapPin size={14} aria-hidden="true" />{[problem.neighborhood, problem.city].filter(Boolean).join(', ')}</span>}</div>
