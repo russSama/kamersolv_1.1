@@ -8,7 +8,7 @@ export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([{
     role: 'bot',
-    text: 'Bonjour ! 👋 Je suis l’assistant Kamersolve. Comment puis-je vous aider ?'
+    text: 'Bonjour a vous! 👋 Je suis l’assistant Kamersolve. Comment puis-je vous aider ?'
   }]);
   const [input, setInput] = useState('');
   const end = useRef(null);
