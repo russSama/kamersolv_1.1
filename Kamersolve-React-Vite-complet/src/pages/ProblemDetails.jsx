@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, Check, CheckCircle2, HeartHandshake, MapPin, MessageCircle, Send, Share2, ShieldAlert, ThumbsUp } from 'lucide-react';
 import SolutionList from '../components/problems/SolutionList';
@@ -6,7 +6,7 @@ import SolutionForm from '../components/forms/SolutionForm';
 import { shareProblem } from '../utils/sharing';
 import { useLanguage } from '../i18n';
 
-export default function ProblemDetails({ problems, solutions, activity, user, onAuth, onAddSolution, onMarkResolved, onReact, onComment, onReport, onNotify }) {
+export default function ProblemDetails({ problems, solutions, activity, user, onAuth, onLoadProblem, onAddSolution, onMarkResolved, onReact, onComment, onReport, onNotify }) {
   const { language, t } = useLanguage();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -14,9 +14,21 @@ export default function ProblemDetails({ problems, solutions, activity, user, on
   const [commentText, setCommentText] = useState('');
   const [resolveOpen, setResolveOpen] = useState(false);
   const [result, setResult] = useState('');
+  const [detailLoading, setDetailLoading] = useState(true);
   const problem = problems.find(item => String(item.id) === id);
 
+  useEffect(() => {
+    let active = true;
+    setDetailLoading(true);
+    onLoadProblem(id)
+      .finally(() => {
+        if (active) setDetailLoading(false);
+      });
+    return () => { active = false; };
+  }, [id]);
+
   if (!problem) {
+    if (detailLoading) return <p className="muted" role="status">{t('Chargement du problème…')}</p>;
     return (
       <div className="empty-state">
         <h2>{t('Problème introuvable')}</h2>
@@ -28,19 +40,23 @@ export default function ProblemDetails({ problems, solutions, activity, user, on
   const problemSolutions = solutions[problem.id] || [];
   const problemActivity = activity?.[problem.id] || {};
   const comments = problemActivity.comments || [];
-  const submitComment = event => {
+  const submitComment = async event => {
     event.preventDefault();
     if (!commentText.trim()) return;
-    onComment(problem.id, commentText.trim());
-    setCommentText('');
-    setCommentOpen(false);
+    const saved = await onComment(problem.id, commentText.trim());
+    if (saved !== false) {
+      setCommentText('');
+      setCommentOpen(false);
+    }
   };
-  const submitResolution = event => {
+  const submitResolution = async event => {
     event.preventDefault();
     if (!result.trim()) return;
-    onMarkResolved(problem.id, result);
-    setResult('');
-    setResolveOpen(false);
+    const saved = await onMarkResolved(problem.id, result);
+    if (saved !== false) {
+      setResult('');
+      setResolveOpen(false);
+    }
   };
 
   return (
@@ -57,8 +73,8 @@ export default function ProblemDetails({ problems, solutions, activity, user, on
         </header>
         <div className="detail-actions" aria-label={t('Actions communautaires')}>
           <button type="button" className={problemActivity.meTooActive ? 'card-action is-active' : 'card-action'} onClick={() => onReact(problem.id, 'meToo')} aria-pressed={Boolean(problemActivity.meTooActive)}><ThumbsUp size={17} aria-hidden="true" /> {t('Moi aussi')} <span>{problemActivity.meToo || 0}</span></button>
-          <button type="button" className={problemActivity.supportActive ? 'card-action is-active' : 'card-action'} onClick={() => { onReact(problem.id, 'support'); if (!problemActivity.supportActive) onNotify('Votre soutien a été enregistré sur cet appareil.'); }} aria-pressed={Boolean(problemActivity.supportActive)}><HeartHandshake size={17} aria-hidden="true" /> {t('Soutenir')} <span>{problemActivity.support || 0}</span></button>
-          <button type="button" className="card-action" onClick={() => setCommentOpen(value => !value)} aria-expanded={commentOpen}><MessageCircle size={17} aria-hidden="true" /> {t('Commenter')} <span>{comments.length}</span></button>
+          <button type="button" className={problemActivity.supportActive ? 'card-action is-active' : 'card-action'} onClick={() => onReact(problem.id, 'support')} aria-pressed={Boolean(problemActivity.supportActive)}><HeartHandshake size={17} aria-hidden="true" /> {t('Soutenir')} <span>{problemActivity.support || 0}</span></button>
+          <button type="button" className="card-action" onClick={() => { const opening = !commentOpen; setCommentOpen(opening); if (opening) onLoadProblem(problem.id); }} aria-expanded={commentOpen}><MessageCircle size={17} aria-hidden="true" /> {t('Commenter')} <span>{problemActivity.commentCount ?? comments.length}</span></button>
           <button type="button" className="report-action" onClick={() => onReport(problem.id)}><ShieldAlert size={16} aria-hidden="true" /> {t('Signaler un abus')}</button>
         </div>
         {commentOpen && <div className="card-comments">

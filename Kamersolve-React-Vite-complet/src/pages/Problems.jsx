@@ -5,7 +5,7 @@ import ProblemList from '../components/problems/ProblemList';
 import { categories, cities } from '../data/defaultProblems';
 import { useLanguage } from '../i18n';
 
-export default function Problems({ problems, solutions, activity, user, onAuth, onReact, onComment, onReport, onNotify }) {
+export default function Problems({ problems, solutions, activity, user, onAuth, onReact, onComment, onLoadComments, onReport, onNotify }) {
   const { t } = useLanguage();
   const [search, setSearch] = useState('');
   const [city, setCity] = useState('');
@@ -47,7 +47,7 @@ export default function Problems({ problems, solutions, activity, user, onAuth, 
           <input value={neighborhood} onChange={event => setNeighborhood(event.target.value)} placeholder={t('Ex. Akwa, Bastos…')} />
         </label>
       </div>
-      <ProblemList problems={filtered} solutions={solutions} activity={activity} onReact={onReact} onComment={onComment} onReport={onReport} onNotify={onNotify} />
+      <ProblemList problems={filtered} solutions={solutions} activity={activity} onReact={onReact} onComment={onComment} onLoadComments={onLoadComments} onReport={onReport} onNotify={onNotify} />
     </section>
   );
 }

@@ -5,7 +5,7 @@ import { categories, cities } from '../../data/defaultProblems';
 import ProblemCard from './ProblemCard';
 import { useLanguage } from '../../i18n';
 
-export default function RecentProblems({ problems, solutions, activity, onReact, onComment, onReport, onNotify }) {
+export default function RecentProblems({ problems, solutions, activity, onReact, onComment, onLoadComments, onReport, onNotify }) {
   const { t } = useLanguage();
   const [city, setCity] = useState(() => localStorage.getItem('kamersolve-city') || '');
   const [category, setCategory] = useState('');
@@ -60,7 +60,7 @@ export default function RecentProblems({ problems, solutions, activity, onReact,
       {visibleProblems.length ? (
         <div className="problem-grid">
           {visibleProblems.slice(0, 6).map(problem => (
-            <ProblemCard key={problem.id} problem={problem} count={(solutions[problem.id] || []).length} activity={activity[problem.id]} onReact={onReact} onComment={onComment} onReport={onReport} onNotify={onNotify} />
+            <ProblemCard key={problem.id} problem={problem} count={solutions[problem.id]?.length ?? problem.solutionCount} activity={activity[problem.id]} onReact={onReact} onComment={onComment} onLoadComments={onLoadComments} onReport={onReport} onNotify={onNotify} />
           ))}
         </div>
       ) : <div className="empty-state">{t('Aucun problème ne correspond à ces filtres. Essayez une autre ville ou catégorie.')}</div>}

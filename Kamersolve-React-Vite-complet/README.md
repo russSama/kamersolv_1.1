@@ -4,8 +4,9 @@ Migration du projet HTML/CSS/JavaScript original vers React + Vite.
 
 ## Installation
 
-```bash
+```powershell
 npm install
+Copy-Item .env.example .env
 npm run dev
 ```
 
@@ -18,11 +19,18 @@ npm run preview
 
 Le dossier publié par Netlify est `dist` et la commande de build est `npm run build`.
 
-## Données
+## Connexion au backend
 
-La version conserve volontairement le stockage local existant : `problems`, `users`, `currentUser` et `solutions` dans `localStorage`.
+Le front utilise le backend Laravel dans `..\backend`. Configurez `VITE_API_URL`
+dans `.env` (par défaut `http://localhost:8000/api`), démarrez Laravel avec
+`php artisan serve` depuis le dossier `backend`, puis démarrez Vite avec `npm run dev`.
+Les comptes, problèmes, solutions, commentaires et réactions passent par l'API.
+Les jetons de connexion sont conservés dans `sessionStorage`.
 
-> Pour une vraie plateforme communautaire multi-utilisateurs, un backend/API et une base de données devront remplacer progressivement ce stockage local.
+Pour tester depuis un téléphone sur le même réseau, utilisez l'adresse IP locale
+de l'ordinateur dans `VITE_API_URL` et autorisez l'origine du front dans
+`CORS_ALLOWED_ORIGINS` du `.env` Laravel. Ne placez jamais d'identifiants de base de
+données dans le front-end.
 
 ## Logo
 

@@ -15,7 +15,7 @@
 - Menu mobile
 - Footer
 - Assistant Kamersolve
-- Persistance `localStorage`
+- Intégration avec l'API Laravel et authentification par jeton
 
 ## Choix de design
 
@@ -23,8 +23,8 @@ Le logo `logo2.png` fourni dans le projet est conservé. Le reste de l'interface
 
 ## Points de sécurité/architecture conservés mais à traiter plus tard
 
-1. Les mots de passe restent stockés en clair dans `localStorage` afin de ne pas modifier le périmètre fonctionnel demandé.
-2. `localStorage` n'est pas une base de données partagée entre utilisateurs. Pour une vraie plateforme communautaire, il faudra un backend/API + base de données.
+1. Le jeton d'API est conservé dans `sessionStorage` côté navigateur ; pour une application mobile native, utilisez le stockage sécurisé de la plateforme.
+2. Les données existantes dans l'ancien `localStorage` ne sont pas importées automatiquement dans la base Laravel.
 3. Les liens sociaux et données de contact restent ceux du projet fourni ; aucune donnée externe n'a été inventée pour les remplacer.
 
 ## Ancien code

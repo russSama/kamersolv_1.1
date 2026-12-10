@@ -159,6 +159,8 @@ const translations = {
     'Fermer l’assistant': 'Close assistant',
     'Français': 'French',
     'English': 'English',
+    'vous@email.com': 'you@email.com',
+    'Douala, Cameroun': 'Douala, Cameroon',
     'Membre utile · {count} solutions': 'Helpful member · {count} solutions',
     'Route': 'Roads',
     'Eau': 'Water',
@@ -196,6 +198,22 @@ const translations = {
     'Je ne suis pas sûr de comprendre. Reformulez votre question ou tapez « aide » pour connaître mes possibilités.': 'I’m not sure I understand. Rephrase your question or type “help” to see what I can do.',
     'Email ou mot de passe incorrect.': 'Incorrect email or password.',
     'Cet email est déjà utilisé.': 'This email is already in use.',
+    'Votre soutien a été enregistré.': 'Your support has been recorded.',
+    'Votre soutien a été retiré.': 'Your support has been removed.',
+    'Votre commentaire a été publié.': 'Your comment has been published.',
+    'Votre signalement a été enregistré.': 'Your report has been recorded.',
+    'Vous avez déjà signalé ce problème.': 'You have already reported this problem.',
+    'Votre solution a été publiée. Merci pour votre aide !': 'Your solution has been published. Thank you for helping!',
+    'Le problème est marqué comme résolu. Merci de partager le résultat !': 'The problem is marked as resolved. Thank you for sharing the result!',
+    'Les problèmes, solutions et réactions sont partagés avec la communauté.': 'Problems, solutions and reactions are shared with the community.',
+    'Les comptes sont gérés par le serveur. La récupération de mot de passe n’est pas encore disponible.': 'Accounts are managed by the server. Password recovery is not available yet.',
+    'Oui. Les comptes, problèmes, solutions et réactions sont enregistrés dans la base de données du serveur.': 'Yes. Accounts, problems, solutions and reactions are stored in the server database.',
+    'Chargement des problèmes…': 'Loading problems…',
+    'Chargement du problème…': 'Loading problem…',
+    'Vérification de la session…': 'Checking your session…',
+    'Réessayer': 'Try again',
+    'Connexion…': 'Signing in…',
+    'Envoi…': 'Sending…',
   }
 };
 
@@ -212,6 +230,10 @@ export function LanguageProvider({ children }) {
     document.title = language === 'en'
       ? 'Kamersolve — Local solutions'
       : 'Kamersolve — Vos solutions locales';
+    const description = document.querySelector('meta[name="description"]');
+    description?.setAttribute('content', language === 'en'
+      ? 'Kamersolve — local solutions and a Cameroonian community built on mutual help.'
+      : 'Kamersolve — vos solutions locales, une communauté camerounaise d’entraide.');
     localStorage.setItem('kamersolve-language', language);
   }, [language]);
 

@@ -31,10 +31,17 @@ async function compressImage(file) {
   if (!context) throw new Error("Impossible de préparer cette image sur cet appareil.");
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
   image.close?.();
-  return canvas.toDataURL('image/jpeg', 0.68);
+  const compressedImage = await new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error("Impossible de compresser cette image."));
+    }, 'image/jpeg', 0.68);
+  });
+  const fileName = `${file.name.replace(/\.[^.]+$/, '')}.jpg`;
+  return new File([compressedImage], fileName, { type: 'image/jpeg' });
 }
 
-export default function ProblemForm({ user, onSubmit, onCancel }) {
+export default function ProblemForm({ onSubmit, onCancel }) {
   const { t } = useLanguage();
   const [form, setForm] = useState({ title: '', category: 'Eau', city: '', neighborhood: '', description: '', solution: '' });
   const [photo, setPhoto] = useState(null);
@@ -52,9 +59,11 @@ export default function ProblemForm({ user, onSubmit, onCancel }) {
     setError('');
     try {
       const compressedPhoto = photo ? await compressImage(photo) : '';
-      onSubmit({ ...form, title: form.title.trim(), author: user.name, photo: compressedPhoto });
+      await onSubmit({ ...form, title: form.title.trim(), photo: compressedPhoto });
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'Le signalement n’a pas pu être enregistré. Réessayez.');
+      setSaving(false);
+    } finally {
       setSaving(false);
     }
   };
@@ -79,7 +88,7 @@ export default function ProblemForm({ user, onSubmit, onCancel }) {
           </select>
         </label>
         <label>{t('Quartier')} <span className="optional-label">{t('(facultatif)')}</span>
-          <input name="neighborhood" value={form.neighborhood} onChange={update} placeholder="Ex. Akwa, Bastos…" maxLength={80} />
+          <input name="neighborhood" value={form.neighborhood} onChange={update} placeholder={t('Ex. Akwa, Bastos…')} maxLength={80} />
         </label>
       </div>
       <label>{t('Description')} <span className="optional-label">{t('(facultatif)')}</span>

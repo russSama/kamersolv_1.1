@@ -4,10 +4,10 @@ import Hero from '../components/home/Hero';
 import RecentProblems from '../components/home/RecentProblems';
 import { useLanguage } from '../i18n';
 
-export default function Home({ problems, solutions, activity, onReact, onComment, onReport, onNotify, user, onAuth }) {
+export default function Home({ problems, solutions, activity, onReact, onComment, onLoadComments, onReport, onNotify, user, onAuth }) {
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const solutionCount = Object.values(solutions).reduce((total, items) => total + items.length, 0);
+  const solutionCount = problems.reduce((total, problem) => total + (problem.solutionCount || 0), 0);
   const resolvedProblems = problems.filter(problem => problem.resolved);
   const contributorCounts = Object.values(solutions).flat().reduce((counts, solution) => {
     counts[solution.author] = (counts[solution.author] || 0) + 1;
@@ -25,9 +25,9 @@ export default function Home({ problems, solutions, activity, onReact, onComment
           <div className="impact-stat"><CheckCircle2 size={21} aria-hidden="true" /><strong>{resolvedProblems.length}</strong><span>{t('problèmes résolus')}</span></div>
           <div className="impact-stat"><Lightbulb size={21} aria-hidden="true" /><strong>{solutionCount}</strong><span>{t('solutions proposées')}</span></div>
         </div>
-        <p className="demo-notice">{t('Les données marquées « Exemple » servent à la démonstration. Vos signalements et réactions sont enregistrés uniquement sur cet appareil.')}</p>
+        <p className="demo-notice">{t('Les problèmes, solutions et réactions sont partagés avec la communauté.')}</p>
       </section>
-      <RecentProblems problems={problems} solutions={solutions} activity={activity} onReact={onReact} onComment={onComment} onReport={onReport} onNotify={onNotify} />
+      <RecentProblems problems={problems} solutions={solutions} activity={activity} onReact={onReact} onComment={onComment} onLoadComments={onLoadComments} onReport={onReport} onNotify={onNotify} />
       {helpfulContributors.length > 0 && <section className="section contributors-section" aria-labelledby="contributors-title">
         <div className="section-heading"><div><span className="section-kicker">{t('Merci à la communauté')}</span><h2 id="contributors-title">{t('Contributeurs utiles')}</h2></div></div>
         <div className="contributor-list">{helpfulContributors.map(([name, count]) => <div className="contributor-badge" key={name}><CheckCircle2 size={18} aria-hidden="true" /><strong>{name}</strong><span>{t('Membre utile · {count} solutions', { count })}</span></div>)}</div>

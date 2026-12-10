@@ -8,7 +8,7 @@ export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([{
     role: 'bot',
-    text: 'Bonjour ! 👋 Je suis l’assistant Kamersolve. Comment puis-je vous aider ?'
+    text: 'Bonjour a vous! 👋 Je suis l’assistant Kamersolve. Comment puis-je vous aider ?'
   }]);
   const [input, setInput] = useState('');
   const end = useRef(null);
@@ -30,7 +30,7 @@ export default function Chatbot() {
         onClick={() => setOpen(value => !value)}
         aria-label={t(open ? 'Fermer l’assistant' : 'Ouvrir l’assistant')}
         aria-expanded={open}
-        aria-controls="kamersolve-chat"
+        aria-controls={open ? 'kamersolve-chat' : undefined}
       >
         {open ? <X aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}
       </button>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n';
 
 export default function AuthModal({ open, onClose, onLogin, onSignup }) {
@@ -6,28 +6,70 @@ export default function AuthModal({ open, onClose, onLogin, onSignup }) {
   const [mode, setMode] = useState('login');
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const previousFocus = document.activeElement;
+    dialogRef.current?.querySelector('input')?.focus();
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = [...dialogRef.current.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
+      )];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [open, onClose]);
 
   if (!open) return null;
 
-  const submit = event => {
+  const submit = async event => {
     event.preventDefault();
     setError('');
+    if (submitting) return;
     if (!form.email || !form.password || (mode === 'signup' && !form.name)) {
       setError('Veuillez remplir tous les champs.');
       return;
     }
 
-    const result = mode === 'login'
-      ? onLogin(form.email, form.password)
-      : onSignup(form.name, form.email, form.password);
-    if (!result.ok) setError(result.message);
-    else onClose();
+    setSubmitting(true);
+    try {
+      const result = mode === 'login'
+        ? await onLogin(form.email, form.password)
+        : await onSignup(form.name, form.email, form.password);
+      if (!result.ok) setError(result.message);
+      else onClose();
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : 'La connexion a échoué.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div className="modal-backdrop" onMouseDown={event => event.target === event.currentTarget && onClose()}>
-      <div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <button className="modal-close" type="button" onClick={onClose} aria-label={t('Fermer')}>×</button>
+      <div ref={dialogRef} className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button className="modal-close" type="button" onClick={onClose} aria-label={t('Fermer')} disabled={submitting}>×</button>
         <div className="auth-head">
           <span className="eyebrow">Kamersolve</span>
           <h2 id="auth-title">{t(mode === 'login' ? 'Bienvenue 👋' : 'Rejoignez la communauté')}</h2>
@@ -51,7 +93,7 @@ export default function AuthModal({ open, onClose, onLogin, onSignup }) {
               autoComplete="email"
               value={form.email}
               onChange={event => setForm({ ...form, email: event.target.value })}
-              placeholder="vous@email.com"
+              placeholder={t('vous@email.com')}
               required
             />
           </label>
@@ -66,11 +108,11 @@ export default function AuthModal({ open, onClose, onLogin, onSignup }) {
             />
           </label>
           {error && <div className="error-box" role="alert">{t(error)}</div>}
-          <button className="primary-btn full" type="submit">
-            {t(mode === 'login' ? 'Se connecter' : 'Créer mon compte')}
+          <button className="primary-btn full" type="submit" disabled={submitting} aria-busy={submitting}>
+            {t(submitting ? 'Connexion…' : mode === 'login' ? 'Se connecter' : 'Créer mon compte')}
           </button>
         </form>
-        <button className="switch-auth" type="button" onClick={() => {
+        <button className="switch-auth" type="button" disabled={submitting} onClick={() => {
           setError('');
           setMode(mode === 'login' ? 'signup' : 'login');
         }}>
